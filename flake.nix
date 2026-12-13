@@ -18,6 +18,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    reaper-flake.url = "github:9Prestidigitator/reaper-flake";
 
   };
 
@@ -55,6 +56,7 @@
               "via"
               "zoom"
               "reaper"
+              "reaper-config-wrapper"
             ];
         };
       };

@@ -38,7 +38,7 @@
         curlWithGnuTls
         glibmm_2_4
         glib
-        # libsigcxx
+        libsigcxx_2_0
         fftwFloat
         libsndfile
         lilv

@@ -19,6 +19,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     reaper-flake.url = "github:9Prestidigitator/reaper-flake";
+    musnix.url = "github:musnix/musnix";
 
   };
 
@@ -69,7 +70,7 @@
 
           modules = [
             { networking.hostName = hostname; }
-
+            inputs.musnix.nixosModules.musnix
             ./nix/hosts/${hostname}/configuration.nix
 
             # home manager

@@ -23,6 +23,8 @@
         reapack.enable = true;
         sws.enable = true;
       };
-    };
+    };  
+    
+
   };
 }

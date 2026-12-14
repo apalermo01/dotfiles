@@ -36,7 +36,7 @@
         cairo
         freetype
         curlWithGnuTls
-        # glibmm
+        glibmm_2_4
         glib
         # libsigcxx
         fftwFloat

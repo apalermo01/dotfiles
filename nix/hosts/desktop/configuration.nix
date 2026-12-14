@@ -63,6 +63,8 @@
   services.udev.packages = [ pkgs.via ];
   hardware.keyboard.qmk.enable = true;
 
+  musnix.enable = true;
+
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
@@ -83,7 +85,7 @@
     };
   };
 
-  hardware.pulseaudio.package = pkgs.pulseaudio.override { jackaudiosupport = true; };
+  services.pulseaudio.package = pkgs.pulseaudio.override { jackaudiosupport = true; };
 
   services.logind.settings.Login = {
     HandleLidSwitchDocked = "ignore";

@@ -1,40 +1,40 @@
-
-vim.notify = require('notify')
-require('telescope').load_extension('emoji')
+vim.notify = require("notify")
+require("telescope").load_extension("emoji")
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local group = augroup("config", {})
 
--- show some reminders on startup 
+-- show some reminders on startup
 autocmd("VimEnter", {
-    callback = function() 
-        vim.notify("Reminders: \n"..
-                   "K          => LSP hover \n"..
-                   "              Then <c-w>w to focus floating window\n"..
-                   "C-u / C-d  => scroll docs in completion window\n" ..
-                   "l/L        => end of word / WORD\n" ..
-                   "<leader>pw => workspace symbols"
-        )
-    end,
+	callback = function()
+		vim.notify(
+			"Reminders: \n"
+				.. "K          => LSP hover \n"
+				.. "l/L        => end of word / WORD\n"
+				.. "<leader>cf => copy path\n"
+				.. "<leader>dfb => diff view\n"
+		)
+	end,
 })
-
 
 -- show reminders for keybindings when opening diffview
 vim.api.nvim_create_autocmd("User", {
-    pattern = "DiffviewViewEnter",
-    callback = function()
-        vim.notify("Diffview reminders: \n"..
-                   "<leader>co  => choose OUR version\n"..
-                   "<leader>ct  => choose THEIR version\n"..
-                   "<leader>cb  => choose BASE version\n"..
-                   "<leader>ca  => choose ALL versions\n"..
-                   "[c / ]c     => jump between diffs\n"..
-                   "dx          => delete conflict region\n"..
-                   "<leader>ct  => close tab (closing diffview)")
-    end,
+	pattern = "DiffviewViewEnter",
+	callback = function()
+		vim.notify(
+			"Diffview reminders: \n"
+				.. "<leader>co  => choose OUR version\n"
+				.. "<leader>ct  => choose THEIR version\n"
+				.. "<leader>cb  => choose BASE version\n"
+				.. "<leader>ca  => choose ALL versions\n"
+				.. "[c / ]c     => jump between diffs\n"
+				.. "dx          => delete conflict region\n"
+				.. "<leader>ct  => close tab (closing diffview)"
+		)
+	end,
 })
 
--- obsidian: update date updated when saving a note
+-- obsidian: update date updated when saving a note; also set date created if it's not set
 autocmd("BufWritePre", {
 	pattern = "*.md",
 	callback = function()
@@ -55,12 +55,15 @@ autocmd("BufWritePre", {
 					lines[i] = "date_modified: " .. current_date
 					vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
 					break
+				elseif in_frontmatter and line:match("^date_created:$") then
+					lines[i] = "date_created: " .. current_date
+					vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+					break
 				end
 			end
 		end
 	end,
 })
-
 
 -- trouble: close when closing buffer
 local trouble = require("trouble")
@@ -119,8 +122,8 @@ vim.ui.open = function(input, opts)
 	local target = input or vim.fn.expand("<cfile>")
 
 	if target:match("^[%a][%w+,-]*://") then
-		vim.fn.jobstart({ "firefox", target }, { detach = true })
-		vim.notify("opening " .. target .. " in firefox")
+		vim.fn.jobstart({ "brave", target }, { detach = true })
+		vim.notify("opening " .. target .. " in brave")
 	else
 		return _orig_open(input, opts)
 	end
@@ -141,17 +144,36 @@ autocmd("BufReadPost", {
 --     end,
 -- })
 --
--- snippets 
+-- snippets
 require("luasnip.loaders.from_vscode").lazy_load()
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function() 
-    vim.highlight.on_yank()
-  end,
+vim.api.nvim_create_autocmd("User", {
+	pattern = "LuasnipPreExpand",
+	callback = function()
+		local ft = vim.bo.filetype
+		if ft == "javascriptreact" or ft == "typescriptreact" then
+			vim.schedule(function()
+				local line = vim.api.nvim_get_current_line()
+				if line:find('class="') then
+
+					local new_line = line:gsub('class="', 'className="')
+                    local r, c = unpack(vim.api.nvim_win_get_cursor(0))
+					vim.api.nvim_set_current_line(new_line)
+                    vim.api.nvim_win_set_cursor(0, {r, c + 4})
+				end
+			end)
+		end
+	end,
 })
 
-map("n", "<leader>pa", function() 
-  local path = vim.fn.expand("%:p")
-  vim.fn.setreg("+", path)
-  print("file: ", path)
+vim.api.nvim_create_autocmd("TextYankPost", {
+	callback = function()
+		vim.highlight.on_yank()
+	end,
+})
+
+map("n", "<leader>pa", function()
+	local path = vim.fn.expand("%:p")
+	vim.fn.setreg("+", path)
+	print("file: ", path)
 end)

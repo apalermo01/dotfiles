@@ -32,7 +32,7 @@ in
 
         if [ "$LID_STATE" = "closed" ] && [ -n "$EXTERNAL_MONITOR" ]; then
           xrandr --output eDP-1 --off --output $EXTERNAL_MONITOR --auto
-        else
+        elsenix-shell -p libsigcxx_3_0
           xrandr --output eDP-1 --auto 
           ${MonitorLayout}
           i3-msg reload

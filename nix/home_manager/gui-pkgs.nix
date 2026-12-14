@@ -20,7 +20,7 @@
       brave
       librewolf
       zoom-us
-      libreoffice-qt6-fresh
+      libreoffice-qt
       signal-desktop
       flameshot
       libsForQt5.qt5ct

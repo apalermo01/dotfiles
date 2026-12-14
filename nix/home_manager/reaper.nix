@@ -15,7 +15,7 @@
   config = lib.mkIf config.modules.reaper.enable {
     home.packages = with pkgs; [
       qjackctl
-      # guitarix
+      guitarix
     ];
     programs.reaper = {
       enable = true;
